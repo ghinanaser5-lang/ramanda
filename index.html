@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نفحات رمضانية - أحمد حسام</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Traditional Arabic', 'Amiri', 'Tajawal', sans-serif;
+            background: linear-gradient(145deg, #1a3f2a, #2d5a3a);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .magazine {
+            width: 1000px;
+            height: 650px;
+            background: #fff7e6;
+            border-radius: 40px 40px 20px 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.7), 0 0 0 6px #d4af37, 0 0 0 12px #8b6f3c;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pages-container {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            background: #fcf3da;
+        }
+
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            padding: 30px;
+            overflow-y: auto;
+            background: #fffcf0;
+            background-image: linear-gradient(45deg, #fff2d7 0%, #fff8e7 100%);
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: inset 0 0 30px rgba(212, 175, 55, 0.2);
+            border-left: 3px solid #d4af37;
+            border-right: 3px solid #d4af37;
+        }
+
+        .page.next {
+            transform: translateX(100%);
+        }
+
+        .page.prev {
+            transform: translateX(-100%);
+        }
+
+        .page.active {
+            transform: translateX(0);
+        }
+
+        /* شريط التنقل */
+        .nav-bar {
+            background: linear-gradient(45deg, #bf9530, #f3d27e, #bf9530);
+            padding: 12px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 4px solid #7a5800;
+            direction: ltr;
+        }
+
+        .nav-btn {
+            background: #2d1f00;
+            color: #ffdb8e;
+            border: none;
+            padding: 8px 35px;
+            border-radius: 50px;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            border-bottom: 5px solid #5e4315;
+            font-family: 'Traditional Arabic', sans-serif;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+
+        .nav-btn:hover {
+            background: #4a2f0a;
+            transform: translateY(-3px);
+            border-bottom-width: 8px;
+        }
+
+        .page-number {
+            background: #2d1f00;
+            color: #ffdb8e;
+            padding: 5px 35px;
+            border-radius: 40px;
+            font-size: 20px;
+            border: 2px solid #ffdb8e;
+            font-weight: bold;
+        }
+
+        /* تنسيقات عامة */
+        h1 {
+            color: #b5721a;
+            font-size: 42px;
+            border-bottom: 3px double #d4af37;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-family: 'Traditional Arabic', serif;
+            text-align: center;
+        }
+
+        h2 {
+            color: #a3620a;
+            font-size: 36px;
+            border-bottom: 2px dashed #d4af37;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #8b691b;
+            font-size: 28px;
+            margin: 20px 0 10px;
+        }
+
+        .gold-box {
+            border: 4px solid #d4af37;
+            padding: 25px;
+            border-radius: 60px 20px 60px 20px;
+            background: rgba(255, 247, 204, 0.5);
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* الغلاف */
+        .cover {
+            background: linear-gradient(135deg, #e4b138, #b68b2c, #846d3a, #e4b138);
+            background-size: 300% 300%;
+            animation: gradientMove 8s ease infinite;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .cover-content {
+            background: rgba(255, 250, 210, 0.85);
+            padding: 40px 60px;
+            border-radius: 120px 30px 120px 30px;
+            border: 10px double #ffdb8e;
+            width: 85%;
+            backdrop-filter: blur(5px);
+            animation: glow 3s ease infinite;
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 20px #ffd966; }
+            50% { box-shadow: 0 0 50px #ffb347; }
+            100% { box-shadow: 0 0 20px #ffd966; }
+        }
+
+        .crescent {
+            font-size: 130px;
+            line-height: 1;
+            filter: drop-shadow(5px 10px 5px #3d2d0a);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cover h1 {
+            font-size: 75px;
+            color: #1f3a3f;
+            text-shadow: 3px 3px 0 #ffd966, 6px 6px 0 #4a3a1a;
+            border: none;
+            margin: 10px 0;
+        }
+
+        .student-name {
+            background: #1a2a1a;
+            color: #ffdb8e;
+            padding: 15px 30px;
+            border-radius: 70px;
+            font-size: 28px;
+            margin-top: 25px;
+            border: 4px solid #ffdb8e;
+            box-shadow: 0 5px 0 #4a3a1a;
+        }
+
+        /* الفهرس */
+        .index-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .index-item {
+            background: #faeac1;
+            border: 3px solid #ba8d2c;
+            padding: 15px 10px;
+            border-radius: 40px 10px 40px 10px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 0 #7a5c2e;
+        }
+
+        .index-item:hover {
+            background: #dcb458;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 0 #7a5c2e;
+        }
+
+        /* زر اليوتيوب */
+        .youtube-btn {
+            background: #ff0000;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 60px;
+            font-size: 24px;
+            margin: 20px auto;
+            cursor: pointer;
+            border-bottom: 5px solid #990000;
+            transition: all 0.2s;
+            width: 100%;
+            max-width: 350px;
+            display: block;
+            text-decoration: none;
+            text-align: center;
+            font-family: 'Traditional Arabic', sans-serif;
+        }
+
+        .youtube-btn:hover {
+            background: #ff3333;
+            transform: translateY(-3px);
+            border-bottom-width: 8px;
+        }
+
+        /* أزرار الوصفات */
+        .recipes-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .recipe-btn {
+            background: #e7ba5a;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 60px;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            border: 3px solid #976d1b;
+            box-shadow: 0 5px 0 #6b4d13;
+            transition: all 0.2s;
+            min-width: 140px;
+        }
+
+        .recipe-btn:hover {
+            background: #ffc857;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 0 #6b4d13;
+        }
+
+        /* النافذة المنبثقة */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #ffffe4;
+            border: 8px solid #caa344;
+            padding: 30px;
+            border-radius: 80px 20px 80px 20px;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.7);
+            z-index: 2000;
+            width: 450px;
+            text-align: center;
+            direction: rtl;
+        }
+
+        .popup.show {
+            display: block;
+            animation: popIn 0.4s;
+        }
+
+        @keyframes popIn {
+            0% { transform: translate(-50%, -50%) scale(0); }
+            80% { transform: translate(-50%, -50%) scale(1.1); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .close-btn {
+            background: #a52a2a;
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 50px;
+            font-size: 22px;
+            margin-top: 25px;
+            cursor: pointer;
+            border-bottom: 4px solid #631515;
+        }
+
+        /* تنسيقات المسابقة */
+        .quiz-container {
+            text-align: center;
+            padding: 15px;
+        }
+
+        .quiz-question {
+            font-size: 26px;
+            font-weight: bold;
+            color: #8b691b;
+            margin: 25px 0;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .quiz-option {
+            background: #faeac1;
+            border: 3px solid #ba8d2c;
+            padding: 15px 20px;
+            border-radius: 60px;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 0 #7a5c2e;
+        }
+
+        .quiz-option:hover {
+            background: #dcb458;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #7a5c2e;
+        }
+
+        .quiz-option.correct {
+            background: #4caf50;
+            color: white;
+            border-color: #2e7d32;
+            box-shadow: 0 4px 0 #1b5e20;
+        }
+
+        .quiz-option.wrong {
+            background: #f44336;
+            color: white;
+            border-color: #b71c1c;
+            box-shadow: 0 4px 0 #8b0000;
+        }
+
+        .quiz-option.disabled {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .quiz-feedback {
+            font-size: 24px;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 50px;
+            background: rgba(212, 175, 55, 0.2);
+        }
+
+        .reset-quiz-btn {
+            background: #a3620a;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-size: 22px;
+            cursor: pointer;
+            border-bottom: 4px solid #6b3f00;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+
+        .reset-quiz-btn:hover {
+            background: #c4811e;
+            transform: translateY(-2px);
+            border-bottom-width: 6px;
+        }
+
+        .page-footer {
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: #8b691b;
+            font-size: 20px;
+            font-weight: bold;
+            background: rgba(255, 247, 204, 0.7);
+            padding: 5px;
+            width: fit-content;
+            margin: 0 auto;
+            border-radius: 40px;
+            padding: 5px 30px;
+        }
+
+        p {
+            font-size: 22px;
+            line-height: 1.6;
+        }
+
+        ul {
+            list-style: none;
+            font-size: 22px;
+        }
+
+        li {
+            margin: 10px 0;
+            padding: 5px 15px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="magazine">
+        <!-- حاوية الصفحات -->
+        <div class="pages-container" id="pagesContainer">
+            <!-- صفحة 0 - الغلاف -->
+            <div class="page cover active" id="page0">
+                <div class="cover-content">
+                    <div class="crescent">🌙</div>
+                    <h1>نفحات رمضانية</h1>
+                    <div class="gold-box" style="margin: 20px 0;">
+                        <p style="font-size: 36px;">شهر الخير والبركات</p>
+                    </div>
+                    <div class="student-name">
+                        إعداد الطالب: أحمد حسام<br>الصف السابع (2)
+                    </div>
+                </div>
+                <!-- تم إزالة النص السفلي -->
+            </div>
+
+            <!-- صفحة 1 - الفهرس -->
+            <div class="page" id="page1">
+                <h2>📑 فهرس المجلة</h2>
+                <div class="gold-box">
+                    <div class="index-grid">
+                        <div class="index-item" onclick="goToPage(0)">الغلاف ...... 0</div>
+                        <div class="index-item" onclick="goToPage(2)">الافتتاح ...... 2</div>
+                        <div class="index-item" onclick="goToPage(3)">الركن الديني ...... 3</div>
+                        <div class="index-item" onclick="goToPage(4)">فضل رمضان ...... 4</div>
+                        <div class="index-item" onclick="goToPage(5)">نصائح ...... 5</div>
+                        <div class="index-item" onclick="goToPage(6)">وصفات ...... 6</div>
+                        <div class="index-item" onclick="goToPage(7)">الصحة ...... 7</div>
+                        <div class="index-item" onclick="goToPage(8)">عادات ...... 8</div>
+                        <div class="index-item" onclick="goToPage(9)">العيد ...... 9</div>
+                        <div class="index-item" onclick="goToPage(10)">قصة 1 ...... 10</div>
+                        <div class="index-item" onclick="goToPage(11)">قصة 2 ...... 11</div>
+                        <div class="index-item" onclick="goToPage(12)">مسابقة ...... 12</div>
+                    </div>
+                    <p style="text-align: center; margin-top: 20px; font-size: 22px;">📌 اضغط على أي صفحة للانتقال إليها</p>
+                </div>
+                <!-- تم إزالة النص السفلي -->
+            </div>
+
+            <!-- صفحة 2 - الافتتاح -->
+            <div class="page" id="page2">
+                <h2>✨ صفحة الافتتاح ✨</h2>
+                <div class="gold-box">
+                    <h3>القرآن الكريم</h3>
+                    <p style="font-size: 28px;">﴿شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ هُدًى لِّلنَّاسِ وَبَيِّنَاتٍ مِّنَ الْهُدَىٰ وَالْفُرْقَانِ﴾</p>
+                    
+                    <!-- زر اليوتيوب -->
+                    <a href="https://www.youtube.com/watch?v=RZE5t94zp30" target="_blank" style="text-decoration: none;">
+                        <button class="youtube-btn">▶ استمع للآية على اليوتيوب</button>
+                    </a>
+                    
+                    <h3 style="margin-top: 30px;">الحديث الشريف</h3>
+                    <p style="font-size: 26px;">قال رسول الله ﷺ: "إذا جاء رمضان فتحت أبواب الجنة وغلقت أبواب النار وصفدت الشياطين"</p>
+                </div>
+                <!-- تم إزالة النص السفلي -->
+            </div>
+
+            <!-- صفحة 3 - ركن ديني -->
+            <div class="page" id="page3">
+                <h2>📚 الركن الديني</h2>
+                <div class="gold-box">
+                    <h3>🤔 ما هو رمضان؟</h3>
+                    <p style="font-size: 24px;">رمضان هو الشهر التاسع في التقويم الهجري، شهر الصيام والقيام وتلاوة القرآن. فيه تفتح أبواب الجنة وتغلق أبواب النار.</p>
+                    
+                    <h3 style="margin-top: 25px;">💭 لماذا نصوم؟</h3>
+                    <p style="font-size: 24px;">قال تعالى: <strong>"يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ"</strong></p>
+                    <p style="font-size: 22px; margin-top: 15px;">🎯 الصيام يعلمنا الصبر والتقوى والإحساس بالفقراء.</p>
+                </div>
+                <!-- تم إزالة النص السفلي -->
+            </div>
+
+            <!-- صفحة 4 - فضل رمضان -->
+            <div class="page" id="page4">
+                <h2>🌟 فضل شهر رمضان</h2>
+                <div class="gold-box">
+                    <ul>
+                        <li>✨ تفتح فيه أبواب الجنة</li>
+                        <li>✨ تغلق أبواب النار</li>
+                        <li>✨ تصفد الشياطين</li>
+                        <li>✨ فيه ليلة القدر خير من ألف شهر</li>
+                        <li>✨ يغفر الله للمسلمين ذنوبهم</li>
+                        <li>✨ العمرة فيه تعدل حجة</li>
+                    </ul>
+                    
+                    <h3 style="margin-top: 25px;">🌙 ليلة القدر</h3>
+                    <p style="font-size: 22px;">هي ليلة عظيمة في العشر الأواخر من رمضان، قال تعالى: <strong>"لَيْلَةُ الْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ"</strong></p>
+                </div>
+                <!-- تم إزالة النص السفلي -->
+            </div>
+
+            <!-- صفحة 5 - نصائح رمضانية -->
+            <div class="page" id="page5">
+                <h2>💡 نصائح رمضانية</h2>
+                <div class="gold-box">
+                    <h3>✅ عادات نكتسبها:</h3>
+                    <ul>
+                        <li>✔️ المحافظة على الصلوات الخمس</li>
+                        <li>✔️ قراءة جزء من القرآن يومياً</li>
+                        <li>✔️ صلة الرحم وزيارة الأقارب</li>
+                        <li>✔️ التصدق وإفطار الصائمين</li>
+                        <li>✔️ الدعاء عند الإفطار</li>
+                    </ul>
+                    
+                    <h3 style="margin-top: 25px;">❌ عادات نبتعد عنها:</h3>
+                    <ul>
+                        <li>❌ السهر الطويل أمام التلفاز</li>
+                        <li>❌ الإسراف في الطعام والشراب</li>
+                        <li>❌ الغيبة والنميمة</li>
+                        <li>❌ الغضب وفقدان الأعصاب</li>
+                    </ul>
+                </div>
+                <!-- تم إزالة النص السفلي -->
+            </div>
+
+            <!-- صفحة 6 - وصفات رمضانية -->
+            <div class="page" id="page6">
+                <h2>🍽️ وصفات رمضانية</h2>
+                <p style="font-size: 24px; text-align: center;">👇 اضغط على الأكلة لترى طريقة التحضير 👇</p>
+                <div class="recipes-grid">
+                    <button class="recipe-btn" onclick="showRecipe('سمبوسة')">🥟 سمبوسة</button>
+                    <button class="recipe-btn" onclick="showRecipe('قطايف')">🍪 قطايف</button>
+                    <button class="recipe-btn" onclick="showRecipe('برياني')">🍛 برياني</button>
+                    <button class="recipe-btn" onclick="showRecipe('كنافة')">🍰 كنافة</button>
+                    <button class="recipe-btn" onclick="showRecipe('لقيمات')">🍩 لقيمات</button>
+                </div>
+                <!-- تم إزالة النص السفلي -->
+            </div>
+
+            <!-- صفحة 7 - رمضان والصحة -->
+            <div class="page" id="page7">
+                <h2>🏥 رمضان والصحة</h2>
+                <div class="gold-box">
+                    <h3>فوائد الصيام للجسم:</h3>
+                    <ul>
+                        <li>🔹 تنظيف الجسم من السموم</li>
+                        <li>🔹 تحسين صحة القلب والأوعية</li>
+                        <li>🔹 خفض نسبة السكر في الدم</li>
+                        <li>🔹 تقوية جهاز المناعة</li>
+                        <li>🔹 تحسين عملية الهضم</li>
+                        <li>🔹 إنقاص الوزن الزائد</li>
+                    </ul>
+                </div>
+                <!-- تم إزالة النص السفلي -->
+            </div>
+
+            <!-- صفحة 8 - عادات حول العالم -->
+            <div class="page" id="page8">
+                <h2>🌍 عادات رمضانية حول العالم</h2>
+                <div class="gold-box">
+                    <h3>🇦🇪 الإمارات:</h3>
+                    <p>مدفع رمضان، المجالس الرمضانية، "حق الليلة" للأطفال</p>
+                    
+                    <h3>🇹🇷 تركيا:</h3>
+                    <p>المسحراتي بالطبول، خبز البيدا الرمضاني</p>
+                    
+                    <h3>🇪🇬 مصر:</h3>
+                    <p>الفوانيس، المسحراتي، الياميش والمكسرات</p>
+                    
+                    <h3>🇮🇩 إندونيسيا:</h3>
+                    <p>مواكب النار، الأطعمة التقليدية الخاصة</p>
+                    
+                    <h3>🇲🇾 ماليزيا:</h3>
+                    <p>أسواق رمضان الليلية، البازار الرمضاني</p>
+                </div>
+                <!-- تم إزالة النص السفلي -->
+            </div>
+
+            <!-- صفحة 9 - بعد رمضان (العيد) -->
+            <div class="page" id="page9">
+                <h2>🎉 عيد الفطر السعيد</h2>
+                <div class="gold-box">
+                    <h3>أيام العيد الثلاثة:</h3>
+                    <ul>
+                        <li>✔️ صلاة العيد في المصلى</li>
+                        <li>✔️ التكبير والتهليل</li>
+                        <li>✔️ تبادل التهاني والزيارات</li>
+                        <li>✔️ العيدية للأطفال</li>
+                        <li>✔️ صلة الرحم وزيارة الأقارب</li>
+                        <li>✔️ الأكلات والحلويات الخاصة</li>
+                    </ul>
+                    <p style="font-size: 32px; text-align: center; margin-top: 20px; color: #a3620a;">🎈 كل عام وأنتم بخير 🎈</p>
+                </div>
+                <!-- تم إزالة النص السفلي -->
+            </div>
+
+            <!-- صفحة 10 - قصة 1 -->
+            <div class="page" id="page10">
+                <h2>📖 قصة (1) - أحمد والصيام</h2>
+                <div class="gold-box">
+                    <p style="font-size: 22px;">كان أحمد في السابعة من عمره، يحاول الصيام لأول مرة في حياته. في منتصف النهار شعر بالتعب الشديد والعطش، وأراد أن يفطر، لكنه تذكر قول الله تعالى وقرر أن يكمل.</p>
+                    <p style="font-size: 22px; margin-top: 15px;">مرت الساعات ببطء، لكنه صمد. وعندما أذن المغرب، كان أحمد فرحاناً جداً لأنه صام أول يوم كامل في حياته.</p>
+                    <p style="font-size: 22px; margin-top: 15px;"><strong>العبرة:</strong> الصبر مفتاح الفرج، والإرادة القوية تصنع المعجزات.</p>
+                </div>
+                <!-- تم إزالة النص السفلي -->
+            </div>
+
+            <!-- صفحة 11 - قصة 2 -->
+            <div class="page" id="page11">
+                <h2>📖 قصة (2) - سارة والصدقة</h2>
+                <div class="gold-box">
+                    <p style="font-size: 22px;">في أحد أيام رمضان، لاحظت سارة أن جيرانهم الجدد لا يجدون طعاماً كافياً. فكرت كيف يمكن أن تساعدهم دون أن يحرجوا.</p>
+                    <p style="font-size: 22px; margin-top: 15px;">جمعت سارة طعاماً من مطبخ أمها، ووضعته عند باب جيرانها سراً ورنت الجرس وهربت. كانت العائلة تدعو كل يوم لصاحب السلة.</p>
+                    <p style="font-size: 22px; margin-top: 15px;"><strong>العبرة:</strong> أفضل الصدقة ما كانت سراً، وأجمل العطاء ما كان بلا مقابل.</p>
+                </div>
+                <!-- تم إزالة النص السفلي -->
+            </div>
+
+            <!-- صفحة 12 - مسابقة سؤال وجواب -->
+            <div class="page" id="page12">
+                <h2>🏆 مسابقة رمضانية</h2>
+                <div class="gold-box">
+                    <div class="quiz-container" id="quizContainer">
+                        <div class="quiz-question" id="quizQuestion">ما هو الشهر الذي يسبق رمضان مباشرة؟</div>
+                        <div class="quiz-options" id="quizOptions">
+                            <div class="quiz-option" onclick="checkAnswer(this, 'شعبان')">محرم</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, 'شعبان')">شعبان</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, 'شعبان')">رجب</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, 'شعبان')">ذو القعدة</div>
+                        </div>
+                        <div class="quiz-feedback" id="quizFeedback"></div>
+                        <button class="reset-quiz-btn" onclick="resetQuiz()">🔄 سؤال جديد</button>
+                    </div>
+                </div>
+                <!-- تم إزالة النص السفلي -->
+            </div>
+        </div>
+
+        <!-- شريط التنقل - تم تبديل الأزرار -->
+        <div class="nav-bar">
+            <button class="nav-btn" onclick="changePage(-1)">⬅️ السابق</button>
+            <span class="page-number" id="pageDisplay">الصفحة 0 / 12</span>
+            <button class="nav-btn" onclick="changePage(1)">التالي ➡️</button>
+        </div>
+    </div>
+
+    <!-- نافذة الوصفات المنبثقة -->
+    <div class="popup" id="recipePopup">
+        <h3 id="popupTitle" style="font-size: 32px;"></h3>
+        <p id="popupContent" style="font-size: 22px; line-height: 1.8;"></p>
+        <button class="close-btn" onclick="closePopup()">❌ إغلاق</button>
+    </div>
+
+    <script>
+        let currentPage = 0;
+        const totalPages = 13;
+        let currentQuestionIndex = 0;
+
+        // أسئلة المسابقة
+        const quizQuestions = [
+            {
+                question: "ما هو الشهر الذي يسبق رمضان مباشرة؟",
+                options: ["محرم", "شعبان", "رجب", "ذو القعدة"],
+                correct: "شعبان"
+            },
+            {
+                question: "كم عدد أيام شهر رمضان؟",
+                options: ["28 يوم", "29 أو 30 يوم", "31 يوم", "30 يوم فقط"],
+                correct: "29 أو 30 يوم"
+            },
+            {
+                question: "ما هي ليلة القدر؟",
+                options: ["ليلة النصف من شعبان", "ليلة في العشر الأواخر من رمضان", "أول ليلة من رمضان", "ليلة العيد"],
+                correct: "ليلة في العشر الأواخر من رمضان"
+            },
+            {
+                question: "متى فرض الصيام على المسلمين؟",
+                options: ["السنة الأولى للهجرة", "السنة الثانية للهجرة", "السنة الثالثة للهجرة", "السنة الرابعة للهجرة"],
+                correct: "السنة الثانية للهجرة"
+            },
+            {
+                question: "ما هو دعاء الإفطار؟",
+                options: ["اللهم بارك لنا في رجب وشعبان", "اللهم إني أسألك الجنة", "اللهم لك صمت وعلى رزقك أفطرت", "رب اغفر لي ولوالدي"],
+                correct: "اللهم لك صمت وعلى رزقك أفطرت"
+            }
+        ];
+
+        function updatePages() {
+            const pages = document.querySelectorAll('.page');
+            for (let i = 0; i < pages.length; i++) {
+                pages[i].classList.remove('active', 'prev', 'next');
+                if (i === currentPage) {
+                    pages[i].classList.add('active');
+                } else if (i < currentPage) {
+                    pages[i].classList.add('prev');
+                } else {
+                    pages[i].classList.add('next');
+                }
+            }
+            document.getElementById('pageDisplay').textContent = `الصفحة ${currentPage} / 12`;
+        }
+
+        function changePage(direction) {
+            let newPage = currentPage + direction;
+            if (newPage >= 0 && newPage < totalPages) {
+                currentPage = newPage;
+                updatePages();
+            }
+        }
+
+        function goToPage(pageNum) {
+            if (pageNum >= 0 && pageNum < totalPages) {
+                currentPage = pageNum;
+                updatePages();
+            }
+        }
+
+        function showRecipe(name) {
+            let title = document.getElementById('popupTitle');
+            let content = document.getElementById('popupContent');
+            
+            title.textContent = name;
+            
+            if (name === 'سمبوسة') {
+                content.textContent = '🥟 المقادير: عجينة سمبوسة، لحم مفروم، بصل، بهارات.\n\nالطريقة: تحشى العجينة باللحم المتبل، تقلى في الزيت حتى تصبح ذهبية، تقدم ساخنة.';
+            } else if (name === 'قطايف') {
+                content.textContent = '🍪 المقادير: عجينة قطايف، قطر (شيرة)، جوز، قرفة.\n\nالطريقة: تحشى العجينة بالجوز والسكر والقرفة، تقلى ثم تغمس بالقطر البارد.';
+            } else if (name === 'برياني') {
+                content.textContent = '🍛 المقادير: أرز بسمتي، دجاج، بهارات برياني، زبادي.\n\nالطريقة: يتبل الدجاج ويطهى مع البهارات، يضاف الأرز ويترك على نار هادئة حتى ينضج.';
+            } else if (name === 'كنافة') {
+                content.textContent = '🍰 المقادير: كنافة، جبنة عكاوي، سمن، قطر.\n\nالطريقة: تخلط الكنافة مع السمن، تحشى بالجبنة، تخبز حتى تحمر، تسقى بالقطر.';
+            } else if (name === 'لقيمات') {
+                content.textContent = '🍩 المقادير: دقيق، خميرة، حليب بودرة، سكر، زيت.\n\nالطريقة: تخلط المقادير وتترك لتخمر، تقلى كرات صغيرة حتى تذبل، تغمس بالقطر.';
+            }
+            
+            document.getElementById('recipePopup').classList.add('show');
+        }
+
+        function closePopup() {
+            document.getElementById('recipePopup').classList.remove('show');
+        }
+
+        // دوال المسابقة
+        function loadQuestion(index) {
+            const question = quizQuestions[index];
+            document.getElementById('quizQuestion').textContent = question.question;
+            
+            const options = document.querySelectorAll('.quiz-option');
+            for (let i = 0; i < options.length; i++) {
+                options[i].textContent = question.options[i];
+                options[i].classList.remove('correct', 'wrong', 'disabled');
+                options[i].setAttribute('onclick', `checkAnswer(this, '${question.correct}')`);
+            }
+            
+            document.getElementById('quizFeedback').textContent = '';
+        }
+
+        function checkAnswer(element, correctAnswer) {
+            const selectedAnswer = element.textContent;
+            const options = document.querySelectorAll('.quiz-option');
+            
+            // تعطيل جميع الخيارات
+            options.forEach(opt => {
+                opt.classList.add('disabled');
+            });
+            
+            if (selectedAnswer === correctAnswer) {
+                element.classList.add('correct');
+                document.getElementById('quizFeedback').textContent = '✅ إجابة صحيحة! أحسنت';
+                document.getElementById('quizFeedback').style.color = '#4caf50';
+            } else {
+                element.classList.add('wrong');
+                document.getElementById('quizFeedback').textContent = '❌ إجابة خاطئة. حاول مرة أخرى مع سؤال جديد';
+                document.getElementById('quizFeedback').style.color = '#f44336';
+                
+                // إظهار الإجابة الصحيحة
+                options.forEach(opt => {
+                    if (opt.textContent === correctAnswer) {
+                        opt.classList.add('correct');
+                    }
+                });
+            }
+        }
+
+        function resetQuiz() {
+            currentQuestionIndex = (currentQuestionIndex + 1) % quizQuestions.length;
+            loadQuestion(currentQuestionIndex);
+        }
+
+        // تحميل أول سؤال عند بدء التشغيل
+        window.onload = function() {
+            loadQuestion(0);
+        };
+
+        updatePages();
+    </script>
+</body>
+</html>
